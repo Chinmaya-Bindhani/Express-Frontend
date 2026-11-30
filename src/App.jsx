@@ -2,6 +2,9 @@ import { Routes, Route } from 'react-router-dom'
 import Layout from './layout/layout'
 import Page from './pages/page'
 import { menu } from './layout/menu'
+import Login from './pages/login'
+import Register from './pages/register'
+
 
 const submenuPages = menu.flatMap(item =>
   (item.children ?? [])
@@ -13,6 +16,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/" element={<Page title="Dashboard" />} />
         {submenuPages.map(({ path, title }) => (
           <Route key={path} path={path} element={<Page title={title} />} />

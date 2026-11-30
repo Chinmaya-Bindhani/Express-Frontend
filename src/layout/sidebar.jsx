@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink } from 'react-router-dom'
-import { ChevronRight, Settings, X } from 'lucide-react'
+import { ChevronRight, Settings, X, LogIn, LogOut } from 'lucide-react'
 import { menu } from './menu'
 import FrequentTransfers from './frequent-transfers'
 
-export default function Sidebar() {
+export default function Sidebar({ isAuthenticated }) {
   const [selectedMenu, setSelectedMenu] = useState(null)
   const [flyoutLeft, setFlyoutLeft] = useState(0)
   const [notificationSettings, setNotificationSettings] = useState({})
@@ -115,10 +115,34 @@ export default function Sidebar() {
           <span className="text-sm font-semibold">₹ —</span>
         </NavLink>
 
-        <div className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600">
-          <Settings size={16} aria-hidden="true" /> Settings
-        </div>
+        <div className="flex items-center gap-4 px-3 py-2 text-sm">
+
+  <div className="flex items-center gap-2 text-gray-600">
+    <Settings size={16} aria-hidden="true" />
+    Settings
+  </div>
+
+  {isAuthenticated ? (
+    <div className="flex items-center gap-2 rounded-md bg-red-50 px-3 py-2 text-red-700">
+      <LogOut size={16} aria-hidden="true" />
+      Logout
+    </div>
+  ) : (
+    <NavLink
+      to="/login"
+      className="flex items-center gap-2 rounded-md bg-rose-50 px-3 py-2 text-rose-700 hover:bg-rose-100"
+    >
+      <LogIn size={16} aria-hidden="true" />
+      Login
+    </NavLink>
+  )}
+
+</div>
+        
+
       </aside>
+
+      
 
       {activeMenu && createPortal(
         <div
