@@ -4,6 +4,8 @@ import Page from './pages/page'
 import { menu } from './layout/menu'
 import Login from './pages/login'
 import Register from './pages/register'
+import { NotFound } from '@/components/ui/not-found-2'
+import GoogleCallback from './pages/google-callback'
 
 
 const submenuPages = menu.flatMap(item =>
@@ -32,7 +34,9 @@ export default function App() {
         <Route path="/Disputes" element={<Page title="Performance" />} />
         <Route path="/Security" element={<Page title="Security Center" />} />
         <Route path="/accounts" element={<Page title="Bank account management" />} />
+        <Route path="/auth/google/callback" element={<GoogleCallback />} />
       </Route>
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }
